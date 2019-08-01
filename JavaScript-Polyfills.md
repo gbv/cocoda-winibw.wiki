@@ -13,3 +13,10 @@ Code von [hier](https://github.com/jsPolyfill/Array.prototype.find/blob/master/f
 ```javascript
 Array.prototype.find=Array.prototype.find||function(r){if("function"!=typeof r)throw new TypeError("callback must be a function");for(var t=Object(this),n=arguments[1],o=0;o<t.length;o++){var e=t[o];if(r.call(n,e,o,t))return e}};
 ```
+
+## Array.prototype.filter
+Code aus den [MDN web docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter),  komprimiert mit [JSCompress](https://jscompress.com):
+
+```javascript
+Array.prototype.filter||(Array.prototype.filter=function(t,r){"use strict";if("Function"!=typeof t&&"function"!=typeof t||!this)throw new TypeError;var i=this.length>>>0,e=new Array(i),o=this,n=0,f=-1;if(void 0===r)for(;++f!=i;)f in this&&t(o[f],f,o)&&(e[n++]=o[f]);else for(;++f!=i;)f in this&&t.call(r,o[f],f,o)&&(e[n++]=o[f]);return e.length=n,e});
+```
